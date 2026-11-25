@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juliane Wahl — Portfólio</title>
+  <meta name="description" content="Portfólio de Juliane Wahl, desenvolvedora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tela de "boot" -->
+  <div class="boot" id="boot" role="dialog" aria-labelledby="boot-title">
+    <div class="boot__inner">
+      <svg class="emblem emblem--big" viewBox="0 0 120 60" aria-hidden="true">
+        <ellipse cx="60" cy="30" rx="57" ry="27" />
+        <ellipse cx="60" cy="30" rx="22" ry="27" />
+        <line x1="3" y1="30" x2="117" y2="30" />
+        <path d="M10 17 Q60 9 110 17 M10 43 Q60 51 110 43" />
+        <rect x="34" y="20" width="52" height="20" rx="2" class="emblem__plate" />
+        <text x="60" y="35" text-anchor="middle">J W</text>
+      </svg>
+      <h1 id="boot-title" class="boot__title">Refinação de Portfólio</h1>
+      <p class="boot__msg" id="boot-msg"></p>
+      <button class="boot__start" id="boot-start">[ iniciar sessão ]</button>
+    </div>
+  </div>
+
+  <!-- Monitor CRT -->
+  <main class="crt">
+    <div class="screen">
+      <header class="topbar">
+        <div class="topbar__box">
+          <span class="topbar__name">Juliane Wahl</span>
+          <span class="topbar__pct"><span id="total">0</span>% Concluído</span>
+        </div>
+        <svg class="emblem" viewBox="0 0 120 60" aria-hidden="true">
+          <ellipse cx="60" cy="30" rx="57" ry="27" />
+          <ellipse cx="60" cy="30" rx="22" ry="27" />
+          <line x1="3" y1="30" x2="117" y2="30" />
+          <path d="M10 17 Q60 9 110 17 M10 43 Q60 51 110 43" />
+          <rect x="34" y="20" width="52" height="20" rx="2" class="emblem__plate" />
+          <text x="60" y="35" text-anchor="middle">J W</text>
+        </svg>
+      </header>
+      <div class="rule"></div>
+
+      <div class="grid" id="grid" aria-hidden="true"></div>
+      <p class="hint">Encontre os números que causam estranheza e clique para refiná-los. Ou abra uma pasta abaixo.</p>
+
+      <div class="rule"></div>
+      <nav class="bins" aria-label="Seções">
+        <button class="bin" data-section="sobre"><span class="bin__label">01 · Sobre</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
+        <button class="bin" data-section="projetos"><span class="bin__label">02 · Projetos</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
+        <button class="bin" data-section="habilidades"><span class="bin__label">03 · Habilidades</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
+        <button class="bin" data-section="experiencia"><span class="bin__label">04 · Experiência</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
+        <button class="bin" data-section="contato"><span class="bin__label">05 · Contato</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
+      </nav>
+      <footer class="hex" id="hex">0x000000 : 0x000000</footer>
+    </div>
+  </main>
+
+  <!-- Janela de "arquivo" que abre ao clicar numa pasta -->
+  <dialog class="file" id="file" aria-labelledby="file-title">
+    <div class="file__head">
+      <span id="file-title">arquivo</span>
+      <button class="file__close" id="file-close" aria-label="Fechar">[ x ]</button>
+    </div>
+    <div class="file__body" id="file-body"></div>
+  </dialog>
+
+  <!-- Conteúdo das seções (edite aqui!) -->
+  <template id="tpl-sobre">
+    <p class="kicker">Olá, meu nome é</p>
+    <h2 class="big">Juliane.</h2>
+    <p>[Escreva aqui uma apresentação curta: quem você é, o que gosta de construir e o que está buscando.]</p>
+  </template>
+
+  <template id="tpl-projetos">
+    <article class="card">
+      <h3>Anjos de Patas</h3>
+      <p>Site para uma ONG de proteção animal, com galeria de animais para adoção e painel administrativo.</p>
+      <p class="tags">Node.js · Express · TypeScript · PostgreSQL · Prisma · EJS</p>
+      <p class="links"><a href="#">[ código ]</a> <a href="#">[ ver site ]</a></p>
+    </article>
+    <article class="card">
+      <h3>[Nome do projeto]</h3>
+      <p>[Descrição curta do projeto e do seu papel nele.]</p>
+      <p class="tags">[tecnologias]</p>
+    </article>
+  </template>
+
+  <template id="tpl-habilidades">
+    <ul class="skills">
+      <li>JavaScript / TypeScript</li>
+      <li>Node.js + Express</li>
+      <li>PostgreSQL + Prisma</li>
+      <li>HTML / CSS</li>
+      <li>Git + GitHub</li>
+      <li>Docker</li>
+    </ul>
+  </template>
+
+  <template id="tpl-experiencia">
+    <ol class="timeline">
+      <li><span class="when">[ano]</span> <strong>[Cargo / curso]</strong> — [onde]. [O que você fez.]</li>
+      <li><span class="when">[ano]</span> <strong>[Cargo / curso]</strong> — [onde]. [O que você fez.]</li>
+    </ol>
+  </template>
+
+  <template id="tpl-contato">
+    <p>Sua outie quer conversar? Me encontre aqui:</p>
+    <ul class="contacts">
+      <li><a href="#">[ GitHub ]</a></li>
+      <li><a href="#">[ LinkedIn ]</a></li>
+      <li><a href="mailto:seu-email@exemplo.com">[ e-mail ]</a></li>
+    </ul>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
