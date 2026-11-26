@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Juliane Wahl — Portfólio</title>
-  <meta name="description" content="Portfólio de Juliane Wahl, desenvolvedora.">
+  <meta name="description" content="Portfólio de Juliane Wahl, desenvolvedora full stack.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Tela de "boot" -->
-  <div class="boot" id="boot" role="dialog" aria-labelledby="boot-title">
-    <div class="boot__inner">
-      <svg class="emblem emblem--big" viewBox="0 0 120 60" aria-hidden="true">
+
+  <!-- ================= HERO: tela cheia ================= -->
+  <section class="hero" id="topo">
+    <div class="grid" id="grid" aria-hidden="true"></div>
+
+    <header class="hud">
+      <svg class="emblem" viewBox="0 0 120 60" aria-hidden="true">
         <ellipse cx="60" cy="30" rx="57" ry="27" />
         <ellipse cx="60" cy="30" rx="22" ry="27" />
         <line x1="3" y1="30" x2="117" y2="30" />
@@ -22,102 +25,183 @@
         <rect x="34" y="20" width="52" height="20" rx="2" class="emblem__plate" />
         <text x="60" y="35" text-anchor="middle">J W</text>
       </svg>
-      <h1 id="boot-title" class="boot__title">Refinação de Portfólio</h1>
-      <p class="boot__msg" id="boot-msg"></p>
-      <button class="boot__start" id="boot-start">[ iniciar sessão ]</button>
-    </div>
-  </div>
+      <span class="hud__pct"><span id="total">0</span>% concluído</span>
+    </header>
 
-  <!-- Monitor CRT -->
-  <main class="crt">
-    <div class="screen">
-      <header class="topbar">
-        <div class="topbar__box">
-          <span class="topbar__name">Juliane Wahl</span>
-          <span class="topbar__pct"><span id="total">0</span>% Concluído</span>
+    <div class="intro" id="intro">
+      <div class="intro__photo">
+        <img src="assets/foto.png" alt="Foto de Juliane Wahl">
+      </div>
+      <div class="intro__text">
+        <h1 class="intro__name">Juliane<br>Wahl</h1>
+        <p class="intro__role">desenvolvedora full stack</p>
+        <a class="btn intro__cta" href="#projetos">ver projetos</a>
+        <div class="done" id="done" hidden>
+          <p class="done__kicker">arquivo concluído · 100%</p>
+          <p class="done__title">Obrigada por refinar.</p>
+          <div class="done__actions">
+            <a class="btn" href="#projetos">ver projetos</a>
+            <button class="btn" id="again" type="button">de novo</button>
+          </div>
         </div>
-        <svg class="emblem" viewBox="0 0 120 60" aria-hidden="true">
-          <ellipse cx="60" cy="30" rx="57" ry="27" />
-          <ellipse cx="60" cy="30" rx="22" ry="27" />
-          <line x1="3" y1="30" x2="117" y2="30" />
-          <path d="M10 17 Q60 9 110 17 M10 43 Q60 51 110 43" />
-          <rect x="34" y="20" width="52" height="20" rx="2" class="emblem__plate" />
-          <text x="60" y="35" text-anchor="middle">J W</text>
-        </svg>
-      </header>
-      <div class="rule"></div>
-
-      <div class="grid" id="grid" aria-hidden="true"></div>
-      <p class="hint">Encontre os números que causam estranheza e clique para refiná-los. Ou abra uma pasta abaixo.</p>
-
-      <div class="rule"></div>
-      <nav class="bins" aria-label="Seções">
-        <button class="bin" data-section="sobre"><span class="bin__label">01 · Sobre</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
-        <button class="bin" data-section="projetos"><span class="bin__label">02 · Projetos</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
-        <button class="bin" data-section="habilidades"><span class="bin__label">03 · Habilidades</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
-        <button class="bin" data-section="experiencia"><span class="bin__label">04 · Experiência</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
-        <button class="bin" data-section="contato"><span class="bin__label">05 · Contato</span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></button>
-      </nav>
-      <footer class="hex" id="hex">0x000000 : 0x000000</footer>
+      </div>
     </div>
+
+    <nav class="bins" aria-label="Seções">
+      <a class="bin" href="#sobre"><span class="bin__label">01<span class="bin__name">Sobre</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+      <a class="bin" href="#projetos"><span class="bin__label">02<span class="bin__name">Projetos</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+      <a class="bin" href="#habilidades"><span class="bin__label">03<span class="bin__name">Habilidades</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+      <a class="bin" href="#experiencia"><span class="bin__label">04<span class="bin__name">Experiência</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+      <a class="bin" href="#contato"><span class="bin__label">05<span class="bin__name">Contato</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+    </nav>
+  </section>
+
+  <!-- ================= CONTEÚDO ================= -->
+  <main class="doc">
+
+    <section class="section" id="sobre">
+      <header class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2>Sobre</h2>
+        <span class="section__line"></span>
+      </header>
+      <div class="about reveal">
+        <p class="about__lead">Olá, meu nome é <strong>Juliane</strong>.</p>
+        <div class="about__text">
+          <p>[Escreva aqui quem você é: em que momento da carreira está, o que estuda e o que gosta de construir.]</p>
+          <p>[Um segundo parágrafo sobre o que você está buscando: estágio, primeira vaga, freelas, projetos open source…]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2>Projetos</h2>
+        <span class="section__line"></span>
+      </header>
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 01</span><span>2026</span></div>
+          <div class="project__body">
+            <h3>Parque Aquático Olho D'Água</h3>
+            <p>Sistema web de gestão para um parque aquático de Canoinhas/SC: PDV de entrada e de lanchonete, painel da cozinha, controle de estoque, funcionários e relatórios.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/parque-aquaticoo" target="_blank" rel="noopener">[ código ]</a><a href="https://parque-aquaticoo.vercel.app/" target="_blank" rel="noopener">[ ver online ]</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 02</span><span>2026</span></div>
+          <div class="project__body">
+            <h3>DevFlow</h3>
+            <p>Landing page de produto para desenvolvedores, com seções de recursos, planos e depoimentos, e exemplos de código animados.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Vite</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/devflow-react" target="_blank" rel="noopener">[ código ]</a><a href="https://devflow-react-two.vercel.app" target="_blank" rel="noopener">[ ver online ]</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 03</span><span>2026</span></div>
+          <div class="project__body">
+            <h3>Anjos de Patas</h3>
+            <p>Site para uma ONG de proteção animal: galeria de animais para adoção e painel administrativo com login, upload de fotos e cadastro de animais. Em desenvolvimento, em dupla.</p>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/ong_anjos_de_patas" target="_blank" rel="noopener">[ código ]</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 04</span><span>2025</span></div>
+          <div class="project__body">
+            <h3>Chatbot Brisa Docê</h3>
+            <p>Chatbot de atendimento para uma confeitaria, com cadastro e login de clientes (JWT), API em Node.js e backend do chatbot em Python.</p>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>Python</li><li>JWT</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/chatbot-brisa-doce" target="_blank" rel="noopener">[ código ]</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 05</span><span>2025</span></div>
+          <div class="project__body">
+            <h3>Monitoramento com Kubernetes</h3>
+            <p>Aplicação em cluster Kubernetes com métricas em tempo real no Prometheus e Grafana, NGINX como Ingress Controller e pipeline de CI/CD.</p>
+            <ul class="tags"><li>Kubernetes</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>NGINX</li><li>GitHub Actions</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/k8s-trabalho-" target="_blank" rel="noopener">[ código ]</a></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__bar"><span>ARQUIVO 06</span><span>2026</span></div>
+          <div class="project__body">
+            <h3>Contatos Z-API</h3>
+            <p>Automação que lê contatos cadastrados no Supabase e envia mensagens personalizadas pelo WhatsApp usando a Z-API.</p>
+            <ul class="tags"><li>Python</li><li>Supabase</li><li>Z-API</li></ul>
+            <p class="project__links"><a href="https://github.com/JulianeWahl/contatosz-api" target="_blank" rel="noopener">[ código ]</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="habilidades">
+      <header class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2>Habilidades</h2>
+        <span class="section__line"></span>
+      </header>
+      <!-- data-level: de 0 a 100, quanto a barra enche -->
+      <div class="skills">
+        <div class="skill reveal" data-level="80"><span class="skill__name">JavaScript / TypeScript</span><span class="skill__bar"><span></span></span></div>
+        <div class="skill reveal" data-level="75"><span class="skill__name">Node.js + Express</span><span class="skill__bar"><span></span></span></div>
+        <div class="skill reveal" data-level="70"><span class="skill__name">PostgreSQL + Prisma</span><span class="skill__bar"><span></span></span></div>
+        <div class="skill reveal" data-level="70"><span class="skill__name">HTML + CSS</span><span class="skill__bar"><span></span></span></div>
+        <div class="skill reveal" data-level="65"><span class="skill__name">Git + GitHub</span><span class="skill__bar"><span></span></span></div>
+        <div class="skill reveal" data-level="50"><span class="skill__name">Docker</span><span class="skill__bar"><span></span></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="experiencia">
+      <header class="section__head reveal">
+        <span class="section__num">04</span>
+        <h2>Experiência</h2>
+        <span class="section__line"></span>
+      </header>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="timeline__when">[ano] — atual</span>
+          <h3>[Cargo ou curso]</h3>
+          <p class="timeline__where">[Empresa / instituição]</p>
+          <p>[O que você fez ou está aprendendo.]</p>
+        </li>
+        <li class="reveal">
+          <span class="timeline__when">[ano] — [ano]</span>
+          <h3>[Cargo ou curso]</h3>
+          <p class="timeline__where">[Empresa / instituição]</p>
+          <p>[O que você fez.]</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section--dark" id="contato">
+      <div class="terminal reveal">
+        <div class="terminal__bar"><span>05 · CONTATO</span><span>conexão segura</span></div>
+        <div class="terminal__body">
+          <h2 class="terminal__title">Vamos conversar?</h2>
+          <p class="terminal__line">&gt; abrindo canais de comunicação…</p>
+          <ul class="contacts">
+            <li><a href="https://github.com/JulianeWahl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="mailto:seu-email@exemplo.com">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Janela de "arquivo" que abre ao clicar numa pasta -->
-  <dialog class="file" id="file" aria-labelledby="file-title">
-    <div class="file__head">
-      <span id="file-title">arquivo</span>
-      <button class="file__close" id="file-close" aria-label="Fechar">[ x ]</button>
-    </div>
-    <div class="file__body" id="file-body"></div>
-  </dialog>
-
-  <!-- Conteúdo das seções (edite aqui!) -->
-  <template id="tpl-sobre">
-    <p class="kicker">Olá, meu nome é</p>
-    <h2 class="big">Juliane.</h2>
-    <p>[Escreva aqui uma apresentação curta: quem você é, o que gosta de construir e o que está buscando.]</p>
-  </template>
-
-  <template id="tpl-projetos">
-    <article class="card">
-      <h3>Anjos de Patas</h3>
-      <p>Site para uma ONG de proteção animal, com galeria de animais para adoção e painel administrativo.</p>
-      <p class="tags">Node.js · Express · TypeScript · PostgreSQL · Prisma · EJS</p>
-      <p class="links"><a href="#">[ código ]</a> <a href="#">[ ver site ]</a></p>
-    </article>
-    <article class="card">
-      <h3>[Nome do projeto]</h3>
-      <p>[Descrição curta do projeto e do seu papel nele.]</p>
-      <p class="tags">[tecnologias]</p>
-    </article>
-  </template>
-
-  <template id="tpl-habilidades">
-    <ul class="skills">
-      <li>JavaScript / TypeScript</li>
-      <li>Node.js + Express</li>
-      <li>PostgreSQL + Prisma</li>
-      <li>HTML / CSS</li>
-      <li>Git + GitHub</li>
-      <li>Docker</li>
-    </ul>
-  </template>
-
-  <template id="tpl-experiencia">
-    <ol class="timeline">
-      <li><span class="when">[ano]</span> <strong>[Cargo / curso]</strong> — [onde]. [O que você fez.]</li>
-      <li><span class="when">[ano]</span> <strong>[Cargo / curso]</strong> — [onde]. [O que você fez.]</li>
-    </ol>
-  </template>
-
-  <template id="tpl-contato">
-    <p>Sua outie quer conversar? Me encontre aqui:</p>
-    <ul class="contacts">
-      <li><a href="#">[ GitHub ]</a></li>
-      <li><a href="#">[ LinkedIn ]</a></li>
-      <li><a href="mailto:seu-email@exemplo.com">[ e-mail ]</a></li>
-    </ul>
-  </template>
+  <footer class="site-foot">
+    <span>© <span id="year">2026</span> Juliane Wahl</span>
+    <a href="#topo">voltar ao topo ↑</a>
+  </footer>
 
   <script src="script.js"></script>
 </body>
