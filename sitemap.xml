@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: trocar a URL se o site for para um domínio próprio (o mesmo do canonical no index.html) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://julianewahl.github.io/portfolio-julianewahl/</loc>
+  </url>
+</urlset>
