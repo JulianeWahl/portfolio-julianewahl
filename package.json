@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-julianewahl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de Juliane Wahl, desenvolvedora full stack.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint",
+    "site": "node scripts/montar-site.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
