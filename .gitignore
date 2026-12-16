@@ -1,0 +1,12 @@
+# dependências
+node_modules/
+
+# saída do build (gerada por `npm run build`)
+dist/
+
+# site montado para o deploy (gerado por `npm run site`)
+_site/
+
+# sistema
+.DS_Store
+Thumbs.db
