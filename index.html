@@ -3,178 +3,336 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Juliane Wahl — Portfólio</title>
-  <meta name="description" content="Portfólio de Juliane Wahl, desenvolvedora full stack.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- ================= SEO ================= -->
+  <title>Juliane Wahl — Desenvolvedora Full Stack | Portfólio</title>
+  <meta name="description" content="Portfólio de Juliane Wahl, desenvolvedora full stack: sistemas web em React, TypeScript, Node.js e PostgreSQL, automações e infraestrutura com Docker e Kubernetes.">
+  <!-- TODO: confirmar a URL final (GitHub Pages ou domínio próprio) e trocar em canonical, og:url, og:image, twitter:image e no JSON-LD -->
+  <link rel="canonical" href="https://julianewahl.github.io/portfolio-julianewahl/">
+  <meta name="theme-color" content="#0a1a33">
+
+  <!-- ================= Ícones ================= -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- ================= Open Graph / Twitter ================= -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Juliane Wahl">
+  <meta property="og:title" content="Juliane Wahl — Desenvolvedora Full Stack">
+  <meta property="og:description" content="Projetos, habilidades e contato de Juliane Wahl, desenvolvedora full stack.">
+  <meta property="og:url" content="https://julianewahl.github.io/portfolio-julianewahl/">
+  <!-- TODO: gerar assets/og.png (1200×630) -->
+  <meta property="og:image" content="https://julianewahl.github.io/portfolio-julianewahl/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Juliane Wahl, desenvolvedora full stack, sobre a grade de números do portfólio.">
+  <meta property="profile:first_name" content="Juliane">
+  <meta property="profile:last_name" content="Wahl">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juliane Wahl — Desenvolvedora Full Stack">
+  <meta name="twitter:description" content="Projetos, habilidades e contato de Juliane Wahl, desenvolvedora full stack.">
+  <meta name="twitter:image" content="https://julianewahl.github.io/portfolio-julianewahl/assets/og.png">
+  <meta name="twitter:image:alt" content="Juliane Wahl, desenvolvedora full stack, sobre a grade de números do portfólio.">
+
+  <!-- ================= Estilos e script ================= -->
+  <!-- as duas fontes aparecem na primeira dobra: baixar junto com o CSS -->
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <!-- gerado por `npm run build` a partir de src/main.ts -->
+  <script type="module" src="dist/main.js"></script>
+  <!-- os imports formam uma cadeia (main → game → storage → types): baixar tudo
+       em paralelo. Atualizar esta lista ao criar ou remover um módulo em src/ -->
+  <link rel="modulepreload" href="dist/game.js">
+  <link rel="modulepreload" href="dist/dom.js">
+  <link rel="modulepreload" href="dist/reveal.js">
+  <link rel="modulepreload" href="dist/storage.js">
+  <link rel="modulepreload" href="dist/types.js">
+
+  <!-- ================= Dados estruturados ================= -->
+  <!-- TODO: adicionar a URL do LinkedIn em "sameAs" -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Juliane Wahl",
+    "jobTitle": "Desenvolvedora Full Stack",
+    "url": "https://julianewahl.github.io/portfolio-julianewahl/",
+    "image": "https://julianewahl.github.io/portfolio-julianewahl/assets/foto-800.jpg",
+    "sameAs": [
+      "https://github.com/JulianeWahl"
+    ],
+    "knowsAbout": [
+      "JavaScript", "TypeScript", "React", "Node.js", "Express",
+      "PostgreSQL", "Prisma", "HTML", "CSS", "Git", "Docker", "Kubernetes"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ================= HERO: tela cheia ================= -->
-  <section class="hero" id="topo">
+  <header class="hero" id="topo">
     <div class="grid" id="grid" aria-hidden="true"></div>
 
-    <header class="hud">
-      <svg class="emblem" viewBox="0 0 120 60" aria-hidden="true">
-        <ellipse cx="60" cy="30" rx="57" ry="27" />
-        <ellipse cx="60" cy="30" rx="22" ry="27" />
-        <line x1="3" y1="30" x2="117" y2="30" />
-        <path d="M10 17 Q60 9 110 17 M10 43 Q60 51 110 43" />
-        <rect x="34" y="20" width="52" height="20" rx="2" class="emblem__plate" />
-        <text x="60" y="35" text-anchor="middle">J W</text>
-      </svg>
-      <span class="hud__pct"><span id="total">0</span>% concluído</span>
-    </header>
+    <div class="hud">
+      <span class="emblem" aria-hidden="true">
+        <svg class="emblem__grid" viewBox="0 0 14 14" focusable="false">
+          <rect x="0" y="0" width="4" height="4" /><rect x="5" y="0" width="4" height="4" /><rect class="is-lit" x="10" y="0" width="4" height="4" />
+          <rect x="0" y="5" width="4" height="4" /><rect class="is-lit" x="5" y="5" width="4" height="4" /><rect x="10" y="5" width="4" height="4" />
+          <rect x="0" y="10" width="4" height="4" /><rect x="5" y="10" width="4" height="4" /><rect x="10" y="10" width="4" height="4" />
+        </svg>
+        <span class="emblem__mono">JW</span>
+      </span>
+      <p class="hud__status">
+        <span class="hud__value"><span id="total">0</span>%</span>
+        <span class="hud__label">concluído</span>
+        <span class="hud__meter" aria-hidden="true"></span>
+      </p>
+      <!-- controle do jogo pelo teclado: escondido até receber foco (como o skip link) -->
+      <button class="game-key visually-hidden" id="refinar" type="button" aria-describedby="refinar-ajuda">
+        Refinar um grupo
+        <span class="game-key__hint" aria-hidden="true">← → escolhe · Enter refina</span>
+      </button>
+    </div>
+    <p class="visually-hidden" id="refinar-ajuda">Jogo opcional. As setas escolhem um grupo de números na grade; Enter ou Espaço refina o grupo, que enche uma das pastas de seção.</p>
+    <p class="visually-hidden" id="jogo-aviso" aria-live="polite"></p>
 
     <div class="intro" id="intro">
       <div class="intro__photo">
-        <img src="assets/foto.png" alt="Foto de Juliane Wahl">
+        <picture class="intro__screen">
+          <source type="image/avif"
+                  srcset="assets/foto-400.avif 400w, assets/foto-800.avif 800w"
+                  sizes="(min-width: 1334px) 200px, (min-width: 800px) 15vw, 120px">
+          <source type="image/webp"
+                  srcset="assets/foto-400.webp 400w, assets/foto-800.webp 800w"
+                  sizes="(min-width: 1334px) 200px, (min-width: 800px) 15vw, 120px">
+          <img src="assets/foto-400.jpg"
+               srcset="assets/foto-400.jpg 400w, assets/foto-800.jpg 800w"
+               sizes="(min-width: 1334px) 200px, (min-width: 800px) 15vw, 120px"
+               width="400" height="400"
+               fetchpriority="high" decoding="async"
+               alt="Retrato em preto e branco de Juliane Wahl, de cabelos longos, olhando para a câmera.">
+        </picture>
       </div>
       <div class="intro__text">
         <h1 class="intro__name">Juliane<br>Wahl</h1>
         <p class="intro__role">desenvolvedora full stack</p>
-        <a class="btn intro__cta" href="#projetos">ver projetos</a>
+        <a class="btn btn--primary intro__cta" href="#projetos">ver projetos <span class="btn__arrow" aria-hidden="true">→</span></a>
         <div class="done" id="done" hidden>
           <p class="done__kicker">arquivo concluído · 100%</p>
           <p class="done__title">Obrigada por refinar.</p>
           <div class="done__actions">
-            <a class="btn" href="#projetos">ver projetos</a>
+            <a class="btn btn--primary" href="#projetos">ver projetos <span class="btn__arrow" aria-hidden="true">→</span></a>
             <button class="btn" id="again" type="button">de novo</button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Pastas: o jogo usa .bin (alvo do voo e classe .open), .bin__fill,
+         .bin__pct e .bin__bar (aria-valuenow); data-state = vazia | parcial | cheia -->
     <nav class="bins" aria-label="Seções">
-      <a class="bin" href="#sobre"><span class="bin__label">01<span class="bin__name">Sobre</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
-      <a class="bin" href="#projetos"><span class="bin__label">02<span class="bin__name">Projetos</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
-      <a class="bin" href="#habilidades"><span class="bin__label">03<span class="bin__name">Habilidades</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
-      <a class="bin" href="#experiencia"><span class="bin__label">04<span class="bin__name">Experiência</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
-      <a class="bin" href="#contato"><span class="bin__label">05<span class="bin__name">Contato</span></span><span class="bin__bar"><span class="bin__fill"></span><span class="bin__pct">0%</span></span></a>
+      <ol class="bins__list">
+        <li class="bin" data-state="vazia">
+          <a class="bin__link" href="#sobre">
+            <svg class="bin__icon" viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path class="bin__icon-back" d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /><rect class="bin__icon-sheet" x="5" y="6" width="14" height="7" rx="0.5" /><path class="bin__icon-flap" d="M2 9.5h20v7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /></svg>
+            <span class="bin__num">01</span><span class="bin__name">Sobre</span>
+          </a>
+          <span class="bin__bar" role="progressbar" aria-label="Sobre: refinado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span class="bin__fill"></span></span>
+          <span class="bin__pct" aria-hidden="true">0%</span>
+        </li>
+        <li class="bin" data-state="vazia">
+          <a class="bin__link" href="#projetos">
+            <svg class="bin__icon" viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path class="bin__icon-back" d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /><rect class="bin__icon-sheet" x="5" y="6" width="14" height="7" rx="0.5" /><path class="bin__icon-flap" d="M2 9.5h20v7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /></svg>
+            <span class="bin__num">02</span><span class="bin__name">Projetos</span>
+          </a>
+          <span class="bin__bar" role="progressbar" aria-label="Projetos: refinado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span class="bin__fill"></span></span>
+          <span class="bin__pct" aria-hidden="true">0%</span>
+        </li>
+        <li class="bin" data-state="vazia">
+          <a class="bin__link" href="#habilidades">
+            <svg class="bin__icon" viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path class="bin__icon-back" d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /><rect class="bin__icon-sheet" x="5" y="6" width="14" height="7" rx="0.5" /><path class="bin__icon-flap" d="M2 9.5h20v7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /></svg>
+            <span class="bin__num">03</span><span class="bin__name">Habilidades</span>
+          </a>
+          <span class="bin__bar" role="progressbar" aria-label="Habilidades: refinado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span class="bin__fill"></span></span>
+          <span class="bin__pct" aria-hidden="true">0%</span>
+        </li>
+        <li class="bin" data-state="vazia">
+          <a class="bin__link" href="#experiencia">
+            <svg class="bin__icon" viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path class="bin__icon-back" d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /><rect class="bin__icon-sheet" x="5" y="6" width="14" height="7" rx="0.5" /><path class="bin__icon-flap" d="M2 9.5h20v7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /></svg>
+            <span class="bin__num">04</span><span class="bin__name">Experiência</span>
+          </a>
+          <span class="bin__bar" role="progressbar" aria-label="Experiência: refinado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span class="bin__fill"></span></span>
+          <span class="bin__pct" aria-hidden="true">0%</span>
+        </li>
+        <li class="bin" data-state="vazia">
+          <a class="bin__link" href="#contato">
+            <svg class="bin__icon" viewBox="0 0 24 20" aria-hidden="true" focusable="false"><path class="bin__icon-back" d="M2 4.5A1.5 1.5 0 0 1 3.5 3H9l2 2.5h9.5A1.5 1.5 0 0 1 22 7v9.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /><rect class="bin__icon-sheet" x="5" y="6" width="14" height="7" rx="0.5" /><path class="bin__icon-flap" d="M2 9.5h20v7a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16.5Z" /></svg>
+            <span class="bin__num">05</span><span class="bin__name">Contato</span>
+          </a>
+          <span class="bin__bar" role="progressbar" aria-label="Contato: refinado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%"><span class="bin__fill"></span></span>
+          <span class="bin__pct" aria-hidden="true">0%</span>
+        </li>
+      </ol>
     </nav>
-  </section>
+  </header>
 
   <!-- ================= CONTEÚDO ================= -->
-  <main class="doc">
+  <main class="doc" id="conteudo">
 
-    <section class="section" id="sobre">
-      <header class="section__head reveal">
-        <span class="section__num">01</span>
-        <h2>Sobre</h2>
-        <span class="section__line"></span>
-      </header>
+    <!-- ---------- 01 Sobre ---------- -->
+    <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="section__head reveal">
+        <span class="section__num" aria-hidden="true">01</span>
+        <h2 id="sobre-titulo">Sobre</h2>
+        <span class="section__line" aria-hidden="true"></span>
+      </div>
       <div class="about reveal">
-        <p class="about__lead">Olá, meu nome é <strong>Juliane</strong>.</p>
+        <div class="about__intro">
+          <p class="about__lead">Olá, meu nome é <strong>Juliane</strong>.</p>
+          <!-- Ficha montada só com o que já está na página (projetos e habilidades).
+               TODO: conferir a linha "Stack" e ajustar se quiser destacar outras tecnologias -->
+          <dl class="facts">
+            <div class="facts__row"><dt>Nome</dt><dd>Juliane Wahl</dd></div>
+            <div class="facts__row"><dt>Função</dt><dd>Desenvolvedora full stack</dd></div>
+            <div class="facts__row"><dt>Projetos</dt><dd>6 no arquivo</dd></div>
+            <div class="facts__row"><dt>Stack</dt><dd>TypeScript, React, Node.js, PostgreSQL</dd></div>
+          </dl>
+        </div>
         <div class="about__text">
+          <!-- TODO: quem você é: momento da carreira, o que estuda e o que gosta de construir -->
           <p>[Escreva aqui quem você é: em que momento da carreira está, o que estuda e o que gosta de construir.]</p>
+          <!-- TODO: o que você está buscando: estágio, primeira vaga, freelas, open source… -->
           <p>[Um segundo parágrafo sobre o que você está buscando: estágio, primeira vaga, freelas, projetos open source…]</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projetos">
-      <header class="section__head reveal">
-        <span class="section__num">02</span>
-        <h2>Projetos</h2>
-        <span class="section__line"></span>
-      </header>
+    <!-- ---------- 02 Projetos ---------- -->
+    <section class="section" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="section__head reveal">
+        <span class="section__num" aria-hidden="true">02</span>
+        <h2 id="projetos-titulo">Projetos</h2>
+        <span class="section__line" aria-hidden="true"></span>
+      </div>
       <div class="projects">
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 01</span><span>2026</span></div>
+        <article class="project project--featured reveal" aria-labelledby="projeto-01">
+          <p class="project__bar"><span>Arquivo 01</span><time datetime="2026">2026</time></p>
           <div class="project__body">
-            <h3>Parque Aquático Olho D'Água</h3>
+            <h3 id="projeto-01">Parque Aquático Olho D'Água</h3>
             <p>Sistema web de gestão para um parque aquático de Canoinhas/SC: PDV de entrada e de lanchonete, painel da cozinha, controle de estoque, funcionários e relatórios.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/parque-aquaticoo" target="_blank" rel="noopener">[ código ]</a><a href="https://parque-aquaticoo.vercel.app/" target="_blank" rel="noopener">[ ver online ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/parque-aquaticoo" target="_blank" rel="noopener">código<span class="visually-hidden"> do Parque Aquático Olho D'Água no GitHub (abre em nova aba)</span></a>
+              <a href="https://parque-aquaticoo.vercel.app/" target="_blank" rel="noopener">ver online<span class="visually-hidden">: Parque Aquático Olho D'Água (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 02</span><span>2026</span></div>
+        <article class="project reveal" aria-labelledby="projeto-02">
+          <p class="project__bar"><span>Arquivo 02</span><time datetime="2026">2026</time></p>
           <div class="project__body">
-            <h3>DevFlow</h3>
+            <h3 id="projeto-02">DevFlow</h3>
             <p>Landing page de produto para desenvolvedores, com seções de recursos, planos e depoimentos, e exemplos de código animados.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Vite</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/devflow-react" target="_blank" rel="noopener">[ código ]</a><a href="https://devflow-react-two.vercel.app" target="_blank" rel="noopener">[ ver online ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Vite</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/devflow-react" target="_blank" rel="noopener">código<span class="visually-hidden"> do DevFlow no GitHub (abre em nova aba)</span></a>
+              <a href="https://devflow-react-two.vercel.app" target="_blank" rel="noopener">ver online<span class="visually-hidden">: DevFlow (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 03</span><span>2026</span></div>
+        <article class="project reveal" aria-labelledby="projeto-03">
+          <p class="project__bar"><span>Arquivo 03</span><time datetime="2026">2026</time></p>
           <div class="project__body">
-            <h3>Anjos de Patas</h3>
+            <h3 id="projeto-03">Anjos de Patas</h3>
             <p>Site para uma ONG de proteção animal: galeria de animais para adoção e painel administrativo com login, upload de fotos e cadastro de animais. Em desenvolvimento, em dupla.</p>
-            <ul class="tags"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/ong_anjos_de_patas" target="_blank" rel="noopener">[ código ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>Node.js</li><li>Express</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/ong_anjos_de_patas" target="_blank" rel="noopener">código<span class="visually-hidden"> do Anjos de Patas no GitHub (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 04</span><span>2025</span></div>
+        <article class="project reveal" aria-labelledby="projeto-04">
+          <p class="project__bar"><span>Arquivo 04</span><time datetime="2025">2025</time></p>
           <div class="project__body">
-            <h3>Chatbot Brisa Docê</h3>
+            <h3 id="projeto-04">Chatbot Brisa Docê</h3>
             <p>Chatbot de atendimento para uma confeitaria, com cadastro e login de clientes (JWT), API em Node.js e backend do chatbot em Python.</p>
-            <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>Python</li><li>JWT</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/chatbot-brisa-doce" target="_blank" rel="noopener">[ código ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>Python</li><li>JWT</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/chatbot-brisa-doce" target="_blank" rel="noopener">código<span class="visually-hidden"> do Chatbot Brisa Docê no GitHub (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 05</span><span>2025</span></div>
+        <article class="project reveal" aria-labelledby="projeto-05">
+          <p class="project__bar"><span>Arquivo 05</span><time datetime="2025">2025</time></p>
           <div class="project__body">
-            <h3>Monitoramento com Kubernetes</h3>
+            <h3 id="projeto-05">Monitoramento com Kubernetes</h3>
             <p>Aplicação em cluster Kubernetes com métricas em tempo real no Prometheus e Grafana, NGINX como Ingress Controller e pipeline de CI/CD.</p>
-            <ul class="tags"><li>Kubernetes</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>NGINX</li><li>GitHub Actions</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/k8s-trabalho-" target="_blank" rel="noopener">[ código ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>Kubernetes</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>NGINX</li><li>GitHub Actions</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/k8s-trabalho-" target="_blank" rel="noopener">código<span class="visually-hidden"> do Monitoramento com Kubernetes no GitHub (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
 
-        <article class="project reveal">
-          <div class="project__bar"><span>ARQUIVO 06</span><span>2026</span></div>
+        <article class="project reveal" aria-labelledby="projeto-06">
+          <p class="project__bar"><span>Arquivo 06</span><time datetime="2026">2026</time></p>
           <div class="project__body">
-            <h3>Contatos Z-API</h3>
+            <h3 id="projeto-06">Contatos Z-API</h3>
             <p>Automação que lê contatos cadastrados no Supabase e envia mensagens personalizadas pelo WhatsApp usando a Z-API.</p>
-            <ul class="tags"><li>Python</li><li>Supabase</li><li>Z-API</li></ul>
-            <p class="project__links"><a href="https://github.com/JulianeWahl/contatosz-api" target="_blank" rel="noopener">[ código ]</a></p>
+            <ul class="tags" aria-label="Tecnologias"><li>Python</li><li>Supabase</li><li>Z-API</li></ul>
+            <p class="project__links">
+              <a href="https://github.com/JulianeWahl/contatosz-api" target="_blank" rel="noopener">código<span class="visually-hidden"> do Contatos Z-API no GitHub (abre em nova aba)</span></a>
+            </p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="habilidades">
-      <header class="section__head reveal">
-        <span class="section__num">03</span>
-        <h2>Habilidades</h2>
-        <span class="section__line"></span>
-      </header>
-      <!-- data-level: de 0 a 100, quanto a barra enche -->
-      <div class="skills">
-        <div class="skill reveal" data-level="80"><span class="skill__name">JavaScript / TypeScript</span><span class="skill__bar"><span></span></span></div>
-        <div class="skill reveal" data-level="75"><span class="skill__name">Node.js + Express</span><span class="skill__bar"><span></span></span></div>
-        <div class="skill reveal" data-level="70"><span class="skill__name">PostgreSQL + Prisma</span><span class="skill__bar"><span></span></span></div>
-        <div class="skill reveal" data-level="70"><span class="skill__name">HTML + CSS</span><span class="skill__bar"><span></span></span></div>
-        <div class="skill reveal" data-level="65"><span class="skill__name">Git + GitHub</span><span class="skill__bar"><span></span></span></div>
-        <div class="skill reveal" data-level="50"><span class="skill__name">Docker</span><span class="skill__bar"><span></span></span></div>
+    <!-- ---------- 03 Habilidades ---------- -->
+    <section class="section" id="habilidades" aria-labelledby="habilidades-titulo">
+      <div class="section__head reveal">
+        <span class="section__num" aria-hidden="true">03</span>
+        <h2 id="habilidades-titulo">Habilidades</h2>
+        <span class="section__line" aria-hidden="true"></span>
       </div>
+      <!-- data-level: de 0 a 100, quanto a barra enche (repita o número no texto escondido) -->
+      <ul class="skills">
+        <li class="skill reveal" data-level="80"><span class="skill__name">JavaScript / TypeScript<span class="visually-hidden">: nível 80 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+        <li class="skill reveal" data-level="75"><span class="skill__name">Node.js + Express<span class="visually-hidden">: nível 75 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+        <li class="skill reveal" data-level="70"><span class="skill__name">PostgreSQL + Prisma<span class="visually-hidden">: nível 70 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+        <li class="skill reveal" data-level="70"><span class="skill__name">HTML + CSS<span class="visually-hidden">: nível 70 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+        <li class="skill reveal" data-level="65"><span class="skill__name">Git + GitHub<span class="visually-hidden">: nível 65 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+        <li class="skill reveal" data-level="50"><span class="skill__name">Docker<span class="visually-hidden">: nível 50 de 100</span></span><span class="skill__bar" aria-hidden="true"><span></span></span></li>
+      </ul>
     </section>
 
-    <section class="section" id="experiencia">
-      <header class="section__head reveal">
-        <span class="section__num">04</span>
-        <h2>Experiência</h2>
-        <span class="section__line"></span>
-      </header>
+    <!-- ---------- 04 Experiência ---------- -->
+    <section class="section" id="experiencia" aria-labelledby="experiencia-titulo">
+      <div class="section__head reveal">
+        <span class="section__num" aria-hidden="true">04</span>
+        <h2 id="experiencia-titulo">Experiência</h2>
+        <span class="section__line" aria-hidden="true"></span>
+      </div>
+      <!-- TODO: preencher cargos/cursos. Com as datas, use
+           <time datetime="2024">2024</time> — <time datetime="2026">atual</time> -->
       <ol class="timeline">
         <li class="reveal">
-          <span class="timeline__when">[ano] — atual</span>
+          <p class="timeline__when">[ano] — atual</p>
           <h3>[Cargo ou curso]</h3>
           <p class="timeline__where">[Empresa / instituição]</p>
           <p>[O que você fez ou está aprendendo.]</p>
         </li>
         <li class="reveal">
-          <span class="timeline__when">[ano] — [ano]</span>
+          <p class="timeline__when">[ano] — [ano]</p>
           <h3>[Cargo ou curso]</h3>
           <p class="timeline__where">[Empresa / instituição]</p>
           <p>[O que você fez.]</p>
@@ -182,15 +340,18 @@
       </ol>
     </section>
 
-    <section class="section section--dark" id="contato">
+    <!-- ---------- 05 Contato ---------- -->
+    <section class="section section--contact" id="contato" aria-labelledby="contato-titulo">
       <div class="terminal reveal">
-        <div class="terminal__bar"><span>05 · CONTATO</span><span>conexão segura</span></div>
+        <div class="terminal__bar" aria-hidden="true"><span>05 · CONTATO</span><span>conexão segura</span></div>
         <div class="terminal__body">
-          <h2 class="terminal__title">Vamos conversar?</h2>
-          <p class="terminal__line">&gt; abrindo canais de comunicação…</p>
+          <h2 class="terminal__title" id="contato-titulo">Vamos conversar?</h2>
+          <p class="terminal__line" aria-hidden="true">&gt; abrindo canais de comunicação…</p>
           <ul class="contacts">
-            <li><a href="https://github.com/JulianeWahl" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/JulianeWahl" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> de Juliane Wahl (abre em nova aba)</span></a></li>
+            <!-- TODO: URL do LinkedIn (manter target="_blank" rel="noopener") -->
             <li><a href="#">LinkedIn</a></li>
+            <!-- TODO: e-mail real. Hoje aponta para um endereço de exemplo -->
             <li><a href="mailto:seu-email@exemplo.com">E-mail</a></li>
           </ul>
         </div>
@@ -199,10 +360,8 @@
   </main>
 
   <footer class="site-foot">
-    <span>© <span id="year">2026</span> Juliane Wahl</span>
-    <a href="#topo">voltar ao topo ↑</a>
+    <p>© <span id="year">2026</span> Juliane Wahl</p>
+    <a href="#topo">voltar ao topo <span aria-hidden="true">↑</span></a>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
