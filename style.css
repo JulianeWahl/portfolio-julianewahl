@@ -1658,17 +1658,18 @@
     list-style: none;
   }
 
-  .timeline li {
+  /* só os itens da linha do tempo (> li): as listas dentro deles não ganham marcador */
+  .timeline > li {
     position: relative;
     padding-block-end: var(--space-10);
   }
 
-  .timeline li:last-child {
+  .timeline > li:last-child {
     padding-block-end: 0;
   }
 
   /* marcador quadrado centrado sobre a linha; o primeiro (atual) aceso */
-  .timeline li::before {
+  .timeline > li::before {
     content: "";
     position: absolute;
     inset-inline-start: calc(-1 * (var(--timeline-indent) + var(--border-width) / 2 + var(--timeline-marker) / 2));
@@ -1679,7 +1680,7 @@
     background: var(--color-page-bg);
   }
 
-  .timeline li:first-child::before {
+  .timeline > li:first-child::before {
     background: var(--color-page-accent);
     box-shadow: var(--glow-text);
   }
@@ -1709,6 +1710,35 @@
   .timeline__where {
     margin-block: var(--space-1) var(--space-3);
     color: var(--color-page-text-muted);
+  }
+
+  /* item sem a linha de empresa/instituição: mesmo respiro abaixo do título */
+  .timeline h3 + :not(.timeline__where) {
+    margin-block-start: var(--space-3);
+  }
+
+  /* atividades de um cargo: travessão no lugar do marcador (não é lido em voz alta) */
+  .timeline__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    color: var(--color-page-text-body);
+    line-height: var(--leading-body);
+    list-style: none;
+  }
+
+  .timeline__list li {
+    position: relative;
+    padding-inline-start: 1.6em;
+  }
+
+  .timeline__list li::before {
+    content: "—";
+    content: "—" / "";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--color-page-accent);
   }
 
   /* ---------------------------------------------------------------------
