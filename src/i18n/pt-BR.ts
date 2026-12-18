@@ -109,6 +109,7 @@ export const ptBR = {
   'exp.parque.4': 'Banco de dados PostgreSQL, com login JWT e acesso separado por setor',
   'exp.parque.5': 'Impressão de pedidos em impressora térmica Bluetooth direto do navegador',
   'exp.aulas.cargo': 'Professora de Informática e Robótica (temporário)',
+  'exp.aulas.onde': 'Prefeitura de Bela Vista do Toldo',
   'exp.aulas.texto':
     'Dei aulas de informática e robótica, ensinando lógica, uso do computador e montagem e programação de robôs de um jeito prático.',
   'exp.ugv.curso': 'Engenharia de Software',

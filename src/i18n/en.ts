@@ -105,6 +105,7 @@ export const en: Dicionario = {
   'exp.parque.4': 'PostgreSQL database, with JWT login and separate access for each department',
   'exp.parque.5': 'Order printing on a Bluetooth thermal printer straight from the browser',
   'exp.aulas.cargo': 'Computer Science and Robotics Teacher (temporary)',
+  'exp.aulas.onde': 'Bela Vista do Toldo City Hall',
   'exp.aulas.texto':
     'Taught computer and robotics classes, covering programming logic, everyday computer skills, and building and programming robots through hands-on work.',
   'exp.ugv.curso': 'Software Engineering',
