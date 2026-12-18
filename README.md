@@ -51,6 +51,9 @@ Durante o desenvolvimento, `npm run watch` recompila a cada alteração.
 - **Textos, projetos e links:** `index.html` (os trechos entre `[colchetes]` e os `TODO` são para preencher).
   Texto com `data-i18n` também precisa mudar nos três dicionários (veja "Idiomas").
 - **Foto:** gerada a partir de `assets/foto.png` (comando abaixo).
+- **Imagem de prévia (`assets/og.png`, 1200×630):** captura do hero em 1200×630,
+  com movimento reduzido e sem o seletor de idioma, o contador e o botão
+  "ver projetos". Refaça se mudar o nome, a foto ou o cargo.
 - **Nível das habilidades:** atributo `data-level` (0–100) de cada `.skill` no `index.html`
   e o mesmo número no texto escondido "nível X de 100".
 - **Cores, tipografia, espaçamentos:** tokens na camada `tokens` do `style.css`.
