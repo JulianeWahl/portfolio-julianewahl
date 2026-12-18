@@ -99,6 +99,15 @@ export const ptBR = {
   'exp.bonistar.3': 'React, TypeScript e Vite no front-end, com PostgreSQL no Supabase',
   'exp.bonistar.4': 'Testes automatizados com Vitest',
   'exp.bonistar.5': 'Versionamento de código com Git e GitHub',
+  'exp.jan': 'jan {ano}',
+  'exp.jul': 'jul {ano}',
+  'exp.parque.cargo': 'Desenvolvedora Full Stack (projeto independente)',
+  'exp.parque.1':
+    'Criação do sistema de gestão do parque, que substituiu o controle em papel e segue em uso',
+  'exp.parque.2': 'Bilheteria, lanchonete, estoque e painel da cozinha integrados em um só sistema',
+  'exp.parque.3': 'React, TypeScript e Tailwind no front-end, com Node.js, Express e Prisma no back-end',
+  'exp.parque.4': 'Banco de dados PostgreSQL, com login JWT e acesso separado por setor',
+  'exp.parque.5': 'Impressão de pedidos em impressora térmica Bluetooth direto do navegador',
   'exp.aulas.cargo': 'Professora de Informática e Robótica (temporário)',
   'exp.aulas.texto':
     'Dei aulas de informática e robótica, ensinando lógica, uso do computador e montagem e programação de robôs de um jeito prático.',
