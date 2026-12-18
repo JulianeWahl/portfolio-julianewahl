@@ -94,6 +94,16 @@ export const en: Dicionario = {
   'exp.bonistar.3': 'React, TypeScript and Vite on the front end, with PostgreSQL on Supabase',
   'exp.bonistar.4': 'Automated testing with Vitest',
   'exp.bonistar.5': 'Version control with Git and GitHub',
+  'exp.jan': 'Jan {ano}',
+  'exp.jul': 'Jul {ano}',
+  'exp.parque.cargo': 'Full Stack Developer (independent project)',
+  'exp.parque.1':
+    'Built the park’s management system, which replaced paper-based records and is still in use',
+  'exp.parque.2': 'Ticketing, snack bar, inventory and kitchen display integrated into a single system',
+  'exp.parque.3':
+    'React, TypeScript and Tailwind on the front end, with Node.js, Express and Prisma on the back end',
+  'exp.parque.4': 'PostgreSQL database, with JWT login and separate access for each department',
+  'exp.parque.5': 'Order printing on a Bluetooth thermal printer straight from the browser',
   'exp.aulas.cargo': 'Computer Science and Robotics Teacher (temporary)',
   'exp.aulas.texto':
     'Taught computer and robotics classes, covering programming logic, everyday computer skills, and building and programming robots through hands-on work.',
