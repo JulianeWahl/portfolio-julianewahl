@@ -105,6 +105,7 @@ export const es: Dicionario = {
   'exp.parque.4': 'Base de datos PostgreSQL, con inicio de sesión JWT y acceso separado por sector',
   'exp.parque.5': 'Impresión de pedidos en una impresora térmica Bluetooth directamente desde el navegador',
   'exp.aulas.cargo': 'Profesora de Informática y Robótica (temporal)',
+  'exp.aulas.onde': 'Alcaldía de Bela Vista do Toldo',
   'exp.aulas.texto':
     'Di clases de informática y robótica: lógica de programación, uso de la computadora y montaje y programación de robots de forma práctica.',
   'exp.ugv.curso': 'Ingeniería de Software',
