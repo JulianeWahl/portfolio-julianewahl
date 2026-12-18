@@ -14,6 +14,7 @@
 // hero fora da tela.
 
 import { revealInScroller } from './dom.js';
+import type { Tradutor } from './i18n/index.js';
 import { saveProgress, loadProgress } from './storage.js';
 import type { Caixa, Celula, Cleanup, ElementosDoJogo, EstadoDaPasta, EstadoDoJogo, Pasta } from './types.js';
 
@@ -54,9 +55,11 @@ interface GrupoAtivo {
  * Liga o jogo da grade de números.
  *
  * @param els - elementos do hero usados pelo jogo
+ * @param t - textos dos avisos no idioma atual (consultado a cada aviso, então
+ *   trocar o idioma no meio da partida não mexe no progresso)
  * @returns função de cleanup que remove listeners, observers, timers e o quadro pendente
  */
-export function initGame(els: ElementosDoJogo): Cleanup {
+export function initGame(els: ElementosDoJogo, t: Tradutor): Cleanup {
   const { hero, grid, total, status, intro, done, again, refineKey, live, pastas } = els;
   const controller = new AbortController();
   const { signal } = controller;
@@ -277,8 +280,9 @@ export function initGame(els: ElementosDoJogo): Cleanup {
       complete();
       return;
     }
-    const pastaTxt = value >= 100 ? `pasta ${pasta.nome} cheia` : `pasta ${pasta.nome} em ${value}%`;
-    announce(`Grupo refinado: ${pastaTxt}. Arquivo ${pct}% concluído.`);
+    const nome = pasta.nome();
+    const pastaTxt = value >= 100 ? t('jogo.pastaCheia', { pasta: nome }) : t('jogo.pastaEm', { pasta: nome, valor: value });
+    announce(t('jogo.refinado', { pasta: pastaTxt, total: pct }));
     scheduleRespawn();
   }
 
@@ -312,7 +316,7 @@ export function initGame(els: ElementosDoJogo): Cleanup {
     cancelRespawns();
     clearGroups();
     refineKey.setAttribute('aria-disabled', 'true');
-    announce('Arquivo concluído: 100%. Obrigada por refinar.');
+    announce(t('jogo.concluido'));
 
     // a mensagem final aparece quando a varredura termina (com movimento
     // reduzido não há varredura e ela aparece na hora)
@@ -356,7 +360,7 @@ export function initGame(els: ElementosDoJogo): Cleanup {
     refineKey.hidden = false;
     refineKey.removeAttribute('aria-disabled');
     for (let i = state.emVoo; i < ACTIVE_GROUPS; i++) makeGroup();
-    announce('Progresso zerado. As pastas estão vazias de novo.');
+    announce(t('jogo.zerado'));
     // quem jogava pelo teclado volta para o controle do jogo
     if (keyboard) refineKey.focus();
   }
@@ -480,7 +484,7 @@ export function initGame(els: ElementosDoJogo): Cleanup {
     () => {
       if (refineKey.getAttribute('aria-disabled') === 'true') return;
       if (state.selecionado === -1) {
-        announce('Nenhum grupo disponível agora. Aguarde um novo grupo aparecer.');
+        announce(t('jogo.semGrupo'));
         return;
       }
       refine(state.selecionado);

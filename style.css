@@ -312,6 +312,7 @@
     --z-below: -1;
     --z-crt: 1;
     --z-hero-ui: 2;
+    --z-hud: 3;            /* acima do bloco central: o menu de idioma abre por cima dele */
     --z-skip-link: 100;
 
     /* ---------------------------------------------------------------------
@@ -680,7 +681,7 @@
   .hud {
     grid-area: hud;
     position: relative;
-    z-index: var(--z-hero-ui);
+    z-index: var(--z-hud);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -716,6 +717,142 @@
     font-size: var(--step-0);
     letter-spacing: var(--tracking-wider);
     text-shadow: var(--glow-text);
+  }
+
+  /* lado direito do HUD: seletor de idioma + contador */
+  .hud__end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* ---------- Seletor de idioma ---------- */
+  .lang {
+    position: relative;
+  }
+
+  /* mesmo chip do contador: borda fina, ícone e código na cor de acento */
+  .lang__button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-width) solid var(--color-screen-line-strong);
+    background: transparent;
+    color: var(--color-screen-text);
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang__button:hover,
+  .lang__button[aria-expanded="true"] {
+    border-color: var(--color-screen-text);
+    background: var(--color-screen-tint);
+  }
+
+  .lang__icon {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lang__code {
+    text-shadow: var(--glow-text);
+  }
+
+  /* menu "de terminal": abre abaixo do botão, alinhado à direita */
+  .lang__menu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline-end: 0;
+    display: grid;
+    min-inline-size: 11rem;
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-screen-text);
+    background: var(--color-screen-bg-deep);
+    box-shadow: 0 0 1rem var(--color-screen-glow);
+    list-style: none;
+  }
+
+  /* celular estreito: o botão fica longe da borda direita e o menu sairia da
+     tela pela esquerda; ancora o menu na ponta direita do HUD */
+  @media (width < 30rem) {
+    .hud__end {
+      position: relative;
+    }
+
+    .lang {
+      position: static;
+    }
+  }
+
+  /* o display acima venceria o [hidden] do reset (camada anterior) */
+  .lang__menu[hidden] {
+    display: none;
+  }
+
+  .lang__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    background: transparent;
+    color: var(--color-screen-text-body);
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* marcador quadrado: vazado nas opções, aceso no idioma ativo */
+  .lang__option::before {
+    content: "";
+    flex: none;
+    inline-size: calc(var(--list-marker) * 1.5);
+    block-size: calc(var(--list-marker) * 1.5);
+    outline: var(--border-width) solid var(--color-screen-line-strong);
+  }
+
+  .lang__option-code {
+    color: var(--color-screen-text-muted);
+  }
+
+  .lang__option:is(:hover, :focus-visible) {
+    background: var(--color-screen-tint);
+    color: var(--color-screen-text-strong);
+  }
+
+  .lang__option:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .lang__option[aria-checked="true"] {
+    color: var(--color-screen-text);
+  }
+
+  .lang__option[aria-checked="true"]::before {
+    outline-color: var(--color-screen-text);
+    background: var(--color-screen-text);
+    box-shadow: var(--glow-text);
+  }
+
+  .lang__option[aria-checked="true"] .lang__option-code {
+    color: var(--color-screen-text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lang__menu {
+      animation: rise var(--dur-fast) var(--ease-out);
+    }
   }
 
   /* contador "% concluído" */
@@ -1934,7 +2071,8 @@
     .bin__icon-flap,
     .bin__icon-sheet,
     .btn__arrow,
-    .hud__meter {
+    .hud__meter,
+    .lang__button {
       transition: none;
     }
 

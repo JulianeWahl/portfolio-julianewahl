@@ -57,8 +57,11 @@ export interface Pasta {
   readonly fill: HTMLElement;
   /** Texto com a porcentagem. */
   readonly pct: HTMLElement;
-  /** Nome lido em voz alta nos avisos do jogo, ex.: "02 Projetos". */
-  readonly nome: string;
+  /**
+   * Nome lido em voz alta nos avisos do jogo, ex.: "02 Projetos". É uma
+   * função porque o nome muda com o idioma: lê o texto da pasta na hora.
+   */
+  readonly nome: () => string;
 }
 
 /**
