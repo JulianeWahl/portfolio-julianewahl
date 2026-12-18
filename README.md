@@ -48,7 +48,7 @@ Durante o desenvolvimento, `npm run watch` recompila a cada alteração.
 
 ## Onde editar
 
-- **Textos, projetos e links:** `index.html` (os trechos entre `[colchetes]` e os `TODO` são para preencher).
+- **Textos, projetos e links:** `index.html`.
   Texto com `data-i18n` também precisa mudar nos três dicionários (veja "Idiomas").
 - **Foto:** gerada a partir de `assets/foto.png` (comando abaixo).
 - **Imagem de prévia (`assets/og.png`, 1200×630):** captura do hero em 1200×630,
