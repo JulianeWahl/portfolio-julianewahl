@@ -49,23 +49,46 @@ Durante o desenvolvimento, `npm run watch` recompila a cada alteração.
 ## Onde editar
 
 - **Textos, projetos e links:** `index.html` (os trechos entre `[colchetes]` e os `TODO` são para preencher).
+  Texto com `data-i18n` também precisa mudar nos três dicionários (veja "Idiomas").
 - **Foto:** gerada a partir de `assets/foto.png` (comando abaixo).
 - **Nível das habilidades:** atributo `data-level` (0–100) de cada `.skill` no `index.html`
   e o mesmo número no texto escondido "nível X de 100".
 - **Cores, tipografia, espaçamentos:** tokens na camada `tokens` do `style.css`.
 - **Jogo e animações:** `src/` (`game.ts`, `reveal.ts`, `storage.ts`, tipos em `types.ts`).
+- **Seletor de idioma:** `src/lang-menu.ts`; troca de textos em `src/i18n/index.ts`.
 - **Novo módulo em `src/`:** acrescente o `<link rel="modulepreload">` dele no `<head>`
   do `index.html`, para o navegador baixar todos os módulos em paralelo.
 - **Fontes:** `assets/fonts/` (woff2 só com o subconjunto latino, licença OFL ao lado).
   Ao trocar de fonte, refaça as faces `… Fallback` do `style.css` e o `preload` do `index.html`.
+
+## Idiomas
+
+O site existe em português (o HTML), inglês e espanhol. Os textos ficam em
+`src/i18n/pt-BR.ts`, `en.ts` e `es.ts`; o tipo dos dicionários vem do
+português, então o `tsc` acusa chave faltando ou sobrando em outro idioma.
+
+- **No HTML:** `data-i18n="chave"` troca o texto do elemento (que não pode ter
+  filhos: o texto vai num `<span>` próprio); `data-i18n-attr="alt:chave"` troca
+  atributos (`aria-label`, `alt`, `title`, `content` das metas); `data-i18n-nome="X"`
+  preenche `{nome}` no texto.
+- **Idioma inicial:** `?lang=en` ou `?lang=es` na URL; senão o que a pessoa
+  escolheu antes (`localStorage`, chave `portfolio-idioma`); senão o idioma do
+  navegador; senão português.
+- **Link para recrutadores:** `https://julianewahl.github.io/portfolio-julianewahl/?lang=en`.
+- **Ao mudar um texto em português:** mude no `index.html` e no `pt-BR.ts`
+  (o `npm run site` confere se os dois batem) e atualize `en.ts` e `es.ts`.
+
+O texto em português do HTML é o que aparece sem JavaScript e o que as prévias
+de link (LinkedIn, WhatsApp) leem: elas não rodam script, então a prévia de um
+link `?lang=en` continua em português.
 
 ## Publicação
 
 O GitHub Pages é publicado pelo workflow `.github/workflows/deploy.yml`:
 
 1. Em todo push e pull request, ele roda `npm ci`, `npm run check`, `npm run build`
-   e `npm run site`. Um erro de tipo, de lint ou um `modulepreload` faltando
-   reprova o PR.
+   e `npm run site`. Um erro de tipo, de lint, um `modulepreload` faltando ou
+   um texto do HTML diferente do dicionário em português reprova o PR.
 2. Num push na `main`, ou rodando à mão em Actions, ele publica o `_site/`.
 
 Configuração, uma vez só: **Settings → Pages → Build and deployment → Source:
