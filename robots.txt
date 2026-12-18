@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# TODO: trocar se o site for para um domínio próprio (o mesmo do canonical no index.html)
+# Se o site for para um domínio próprio, trocar aqui e no canonical do index.html
 Sitemap: https://julianewahl.github.io/portfolio-julianewahl/sitemap.xml
