@@ -11,7 +11,6 @@
  */
 export const ptBR = {
   // ---------- <head> ----------
-  'meta.titulo': 'Juliane Wahl — Desenvolvedora Full Stack | Portfólio',
   'meta.descricao':
     'Portfólio de Juliane Wahl, desenvolvedora full stack: sistemas web em React, TypeScript, Node.js e PostgreSQL, automações e infraestrutura com Docker e Kubernetes.',
   'meta.locale': 'pt_BR',

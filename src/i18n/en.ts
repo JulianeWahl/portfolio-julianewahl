@@ -6,7 +6,6 @@ import type { Dicionario } from './pt-BR.js';
 
 export const en: Dicionario = {
   // ---------- <head> ----------
-  'meta.titulo': 'Juliane Wahl — Full Stack Developer | Portfolio',
   'meta.descricao':
     'Portfolio of Juliane Wahl, full stack developer: web systems built with React, TypeScript, Node.js and PostgreSQL, automations, and infrastructure with Docker and Kubernetes.',
   'meta.locale': 'en_US',
