@@ -73,10 +73,10 @@ export const es: Dicionario = {
     'Landing page de producto para desarrolladores, con secciones de funciones, planes y testimonios, y ejemplos de código animados.',
   'projetos.anjos':
     'Sitio web para una ONG de protección animal: galería de animales en adopción y panel de administración con inicio de sesión, carga de fotos y registro de animales. En desarrollo, en pareja.',
-  'projetos.chatbot':
-    'Chatbot de atención al cliente para una pastelería, con registro e inicio de sesión de clientes (JWT), API en Node.js y backend del chatbot en Python.',
-  'projetos.k8s':
-    'Aplicación en un clúster de Kubernetes con métricas en tiempo real en Prometheus y Grafana, NGINX como Ingress Controller y pipeline de CI/CD.',
+  'projetos.radar':
+    'Sistema que reúne vacantes junior de desarrollo, calcula la compatibilidad de cada una, prepara las respuestas de la postulación y guarda el historial. Nada se envía sin autorización.',
+  'projetos.cofrinho':
+    'Control de finanzas personales en reales y euros: registros mediante un bot de Telegram, importación de extractos (OFX y Open Finance) y panel web con tarjetas, cuotas y suscripciones.',
   'projetos.zapi':
     'Automatización que lee contactos guardados en Supabase y envía mensajes personalizados por WhatsApp con Z-API.',
 

@@ -78,10 +78,10 @@ export const ptBR = {
     'Landing page de produto para desenvolvedores, com seções de recursos, planos e depoimentos, e exemplos de código animados.',
   'projetos.anjos':
     'Site para uma ONG de proteção animal: galeria de animais para adoção e painel administrativo com login, upload de fotos e cadastro de animais. Em desenvolvimento, em dupla.',
-  'projetos.chatbot':
-    'Chatbot de atendimento para uma confeitaria, com cadastro e login de clientes (JWT), API em Node.js e backend do chatbot em Python.',
-  'projetos.k8s':
-    'Aplicação em cluster Kubernetes com métricas em tempo real no Prometheus e Grafana, NGINX como Ingress Controller e pipeline de CI/CD.',
+  'projetos.radar':
+    'Sistema que reúne vagas júnior de desenvolvimento, calcula a compatibilidade de cada uma, prepara as respostas da candidatura e guarda o histórico. Nada é enviado sem autorização.',
+  'projetos.cofrinho':
+    'Controle de finanças pessoais em real e euro: lançamentos por um bot do Telegram, importação de extratos (OFX e Open Finance) e painel web com cartões, parcelamentos e assinaturas.',
   'projetos.zapi':
     'Automação que lê contatos cadastrados no Supabase e envia mensagens personalizadas pelo WhatsApp usando a Z-API.',
 
