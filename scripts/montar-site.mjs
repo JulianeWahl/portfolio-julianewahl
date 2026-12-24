@@ -7,15 +7,21 @@
 //   2. se toda chave data-i18n do HTML existe no dicionário e se o texto em
 //      português do HTML é igual ao de src/i18n/pt-BR.ts (o HTML é o que
 //      aparece sem JavaScript e o que os buscadores leem primeiro).
+//
+// Depois de montar, acrescenta ?v=<hash> ao CSS e aos módulos JS em _site/
+// (no index.html e nos imports entre módulos). O GitHub Pages deixa o
+// navegador guardar esses arquivos por 10 minutos; com a versão no endereço,
+// cada publicação baixa o CSS e o JS novos junto com o HTML novo.
 
-import { cp, mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const OUT = '_site';
 /** Arquivos e pastas publicados. Fora daqui (src/, node_modules/…) nada vai ao ar. */
 const PUBLICAR = ['index.html', 'style.css', 'site.webmanifest', 'robots.txt', 'sitemap.xml', 'dist', 'assets'];
 /** Fontes de trabalho que ficam no repositório mas não são carregadas pela página. */
-const IGNORAR = ['assets/foto.png'];
+const IGNORAR = ['assets/foto.png', 'assets/source'];
 
 const html = await readFile('index.html', 'utf8');
 const erros = [];
@@ -96,4 +102,33 @@ for (const item of PUBLICAR) {
     filter: (origem) => !IGNORAR.some((i) => origem.replaceAll('\\', '/').endsWith(i)),
   });
 }
-console.log(`_site/ pronto: ${PUBLICAR.join(', ')}`);
+
+// ---------- Versão nos endereços (cache busting) ----------
+const jsPublicados = (await readdir(`${OUT}/dist`, { recursive: true }))
+  .map((f) => f.replaceAll('\\', '/'))
+  .filter((f) => f.endsWith('.js'))
+  .sort();
+const hash = createHash('sha256');
+hash.update(await readFile(`${OUT}/style.css`));
+for (const f of jsPublicados) hash.update(await readFile(`${OUT}/dist/${f}`));
+const versao = hash.digest('hex').slice(0, 10);
+
+/** Imports relativos entre módulos: `from './x.js'`, `import '../y.js'`. */
+const IMPORT_RELATIVO = /(\b(?:from|import)\s*)(['"])(\.{1,2}\/[^'"]+?\.js)\2/g;
+for (const f of jsPublicados) {
+  const caminho = `${OUT}/dist/${f}`;
+  const js = await readFile(caminho, 'utf8');
+  await writeFile(caminho, js.replace(IMPORT_RELATIVO, `$1$2$3?v=${versao}$2`));
+}
+
+const htmlPublicado = html
+  .replace('href="style.css"', `href="style.css?v=${versao}"`)
+  .replaceAll(/(<script type="module" src="|<link rel="modulepreload" href=")(dist\/[^"?]+\.js)"/g, `$1$2?v=${versao}"`);
+const semVersao = [...htmlPublicado.matchAll(/(?:href|src)="((?:style\.css|dist\/[^"]+\.js))"/g)].map((m) => m[1]);
+if (semVersao.length > 0) {
+  console.error(`Sem ?v= no index.html publicado: ${semVersao.join(', ')}`);
+  process.exit(1);
+}
+await writeFile(`${OUT}/index.html`, htmlPublicado);
+
+console.log(`_site/ pronto: ${PUBLICAR.join(', ')} (versão ${versao})`);

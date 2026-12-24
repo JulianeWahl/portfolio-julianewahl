@@ -54,6 +54,12 @@ Durante o desenvolvimento, `npm run watch` recompila a cada alteração.
 - **Imagem de prévia (`assets/og.png`, 1200×630):** captura do hero em 1200×630,
   com movimento reduzido e sem o seletor de idioma, o contador e o botão
   "ver projetos". Refaça se mudar o nome, a foto ou o cargo.
+- **Logo (tela de CRT com "JW"):** SVG inline no topo do `index.html` (`.emblem`),
+  na cor `currentColor`. O desenho de referência está em `assets/source/` (não vai
+  para o site). Ícones em `assets/icons/`: `favicon.svg` é uma versão simplificada,
+  com letras maiores e traço de 1 px em 16 px; `favicon.ico` (32 px),
+  `apple-touch-icon.png` (180 px) e `icon-192/512.png` são renderizados a partir
+  do mesmo desenho, no fundo azul-marinho `#0a1a33`.
 - **Nível das habilidades:** atributo `data-level` (0–100) de cada `.skill` no `index.html`
   e o mesmo número no texto escondido "nível X de 100".
 - **Cores, tipografia, espaçamentos:** tokens na camada `tokens` do `style.css`.
@@ -98,7 +104,14 @@ Configuração, uma vez só: **Settings → Pages → Build and deployment → S
 GitHub Actions**.
 
 O `_site/` leva só `index.html`, `style.css`, `dist/`, `assets/` (sem a
-`foto.png` original), `site.webmanifest`, `robots.txt` e `sitemap.xml`.
+`foto.png` original e sem `assets/source/`), `site.webmanifest`, `robots.txt` e
+`sitemap.xml`.
+
+**Versão nos endereços:** o GitHub Pages deixa o navegador guardar CSS e JS por
+10 minutos. Para ninguém ver HTML novo com CSS antigo depois de uma publicação,
+o `npm run site` acrescenta `?v=<hash>` ao `style.css` e aos módulos de `dist/`
+no `_site/` (no `index.html` e nos imports entre módulos). Os arquivos do
+repositório ficam sem versão; o hash muda sozinho quando o CSS ou o JS mudam.
 
 ## Desempenho
 
