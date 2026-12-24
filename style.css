@@ -693,30 +693,43 @@
     line-height: var(--leading-ui);
   }
 
-  /* selo "JW": grade 3×3 (o motivo do jogo) + monograma */
+  /* logo: tela de CRT com o monograma JW, na cor e no glow do texto da tela.
+     Altura próxima à do selo anterior, para o HUD não mudar de tamanho. */
   .emblem {
     display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
-    border: var(--border-width) solid var(--color-screen-line-strong);
     color: var(--color-screen-text);
   }
 
-  .emblem__grid {
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    fill: var(--color-screen-line-strong);
+  .emblem__logo {
+    block-size: max(1.8125rem, calc(var(--step-0) * 1.75));
+    inline-size: auto;
+    aspect-ratio: 64 / 56;
+    overflow: visible;
+    filter: var(--glow-emblem);
   }
 
-  .emblem__grid .is-lit {
-    fill: var(--color-screen-text);
+  .emblem__frame {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
   }
 
-  .emblem__mono {
-    font-size: var(--step-0);
-    letter-spacing: var(--tracking-wider);
-    text-shadow: var(--glow-text);
+  .emblem__mark {
+    fill: currentColor;
+  }
+
+  /* ao carregar, a tela acende como um monitor ligando */
+  @media (prefers-reduced-motion: no-preference) {
+    .emblem__logo {
+      animation: power-on var(--dur-reveal) var(--ease-out) both;
+    }
+  }
+
+  @keyframes power-on {
+    0% { opacity: 0; scale: 1 0.04; }
+    35% { opacity: 1; scale: 1 0.04; filter: var(--glow-emblem) brightness(2); }
+    70% { scale: 1 1.04; }
+    100% { opacity: 1; scale: 1; filter: var(--glow-emblem); }
   }
 
   /* lado direito do HUD: seletor de idioma + contador */

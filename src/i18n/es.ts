@@ -16,6 +16,7 @@ export const es: Dicionario = {
   // ---------- Geral ----------
   'geral.pularConteudo': 'Saltar al contenido',
   'geral.voltarTopo': 'volver arriba',
+  'geral.inicio': 'Juliane Wahl, inicio',
   'idioma.mudar': 'Cambiar idioma',
 
   // ---------- Hero ----------

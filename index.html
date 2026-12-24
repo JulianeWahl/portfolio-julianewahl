@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#0a1a33">
 
   <!-- ================= Ícones ================= -->
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
@@ -83,14 +84,13 @@
     <div class="grid" id="grid" aria-hidden="true"></div>
 
     <div class="hud">
-      <span class="emblem" aria-hidden="true">
-        <svg class="emblem__grid" viewBox="0 0 14 14" focusable="false">
-          <rect x="0" y="0" width="4" height="4" /><rect x="5" y="0" width="4" height="4" /><rect class="is-lit" x="10" y="0" width="4" height="4" />
-          <rect x="0" y="5" width="4" height="4" /><rect class="is-lit" x="5" y="5" width="4" height="4" /><rect x="10" y="5" width="4" height="4" />
-          <rect x="0" y="10" width="4" height="4" /><rect x="5" y="10" width="4" height="4" /><rect x="10" y="10" width="4" height="4" />
+      <!-- logo: tela de CRT com o monograma JW em pixels (fonte: assets/source/logo-crt-jw.png) -->
+      <a class="emblem" href="#topo" aria-label="Juliane Wahl, início" data-i18n-attr="aria-label:geral.inicio">
+        <svg class="emblem__logo" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+          <path class="emblem__frame" d="M16 4Q32 2.5 48 4Q59.5 5 60 16Q61.5 28 60 40Q59.5 51 48 52Q32 53.5 16 52Q4.5 51 4 40Q2.5 28 4 16Q4.5 5 16 4Z" />
+          <path class="emblem__mark" d="M1 0h3v1H3v5H1V5h1V1H1zM0 4h1v1H0zM5 0h1v5H5zM9 0h1v5H9zM7 2h1v3H7zM6 5h1v1H6zM8 5h1v1H8z" transform="translate(11 15.4) scale(4.2)" />
         </svg>
-        <span class="emblem__mono">JW</span>
-      </span>
+      </a>
       <div class="hud__end">
         <!-- seletor de idioma: o menu (role="menu") abre abaixo do botão -->
         <div class="lang">

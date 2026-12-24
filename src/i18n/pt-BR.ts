@@ -21,6 +21,7 @@ export const ptBR = {
   // ---------- Geral ----------
   'geral.pularConteudo': 'Pular para o conteúdo',
   'geral.voltarTopo': 'voltar ao topo',
+  'geral.inicio': 'Juliane Wahl, início',
   'idioma.mudar': 'Mudar idioma',
 
   // ---------- Hero ----------
